@@ -4,25 +4,23 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Postagem } from './postagem/entities/postagem.entity';
 import { PostagemModule } from './postagem/postagem.modules';
-import { Tema } from './tema/entities/tema.entitys';
+import { Tema } from './tema/entities/tema.entity';
 import { TemaModule } from './tema/tema.module';
 import { AuthModule } from './auth/auth.module';
 import { UsuarioModule } from './usuario/usuario.module';
 import { Usuario } from './usuario/entities/usuario.entity';
+import { ConfigModule } from '@nestjs/config';
+import { ProdService } from './data/services/prod.service';
 
 
 @Module({
   imports: [
-    TypeOrmModule.forRoot({
-      type: 'mysql',  // type of database
-      host: 'localhost', // host of database
-      port: 3306, // port of databse
-      username: 'root', // username of database
-      password: 'root', // password of database
-      database: 'db_blogpessoal',  // name of database
-      entities: [Postagem, Tema, Usuario],
-      synchronize: true
-    }),
+   ConfigModule.forRoot(),
+TypeOrmModule.forRootAsync({
+	useClass: ProdService,
+    imports: [ConfigModule],
+}),
+
   PostagemModule,
   TemaModule, 
   AuthModule,
@@ -30,6 +28,6 @@ import { Usuario } from './usuario/entities/usuario.entity';
 
   ], 
   controllers: [AppController],
-  providers: [AppService],
+  providers: [],
 })
 export class AppModule {}

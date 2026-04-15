@@ -32,7 +32,7 @@ export class PostagemService {
                 id
             },
             relations: {
-                tema: true 
+                tema: true
             }
 
         });

@@ -15,7 +15,7 @@ import { JwtStrategy } from "./strategy/jwt.strategy";
         PassportModule,
         JwtModule.register({  // cria o token JWT
             secret: jwtConstants.secret,
-            signOptions: { expiresIn: '2h'},
+            signOptions: { expiresIn: '24h'},
             
         })
     ],

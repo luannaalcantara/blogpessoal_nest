@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { Tema } from "../entities/tema.entitys";
+import { Tema } from "../entities/tema.entity";
 import { DeleteResult, ILike, Repository } from "typeorm";
 
 

@@ -2,13 +2,16 @@ import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPip
 import { PostagemService } from "../services/postagem.service";
 import { Postagem } from "../entities/postagem.entity";
 import { JwtAuthGuard } from "../../auth/guard/jwt-auth.guard";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
-
+@ApiTags('Postagem')
 @UseGuards(JwtAuthGuard)
 @Controller("/postagens")
+@ApiBearerAuth()
 export class PostagemController {
     constructor(private readonly postagemService: PostagemService) { }
 
+    
     @Get()
     @HttpCode(HttpStatus.OK)
     findAll(): Promise<Postagem[]> {
@@ -22,26 +25,26 @@ export class PostagemController {
         return this.postagemService.findById(id);
     }
 
-    @Get('/titulo/:titulo')
+    @Get('/titulo/:titulo') // lista
     @HttpCode(HttpStatus.OK)
     findByAllTitulo(@Param('titulo') titulo: string): Promise<Postagem[]> {
         return this.postagemService.findAllByTitulo(titulo);
     }
 
-    @Post()
+    @Post() // cria 
     @HttpCode(HttpStatus.CREATED)
     create(@Body() postagem: Postagem): Promise<Postagem> {
         return this.postagemService.create(postagem);
     }
 
-    @Put()
+    @Put() // atualiza
     @HttpCode(HttpStatus.OK)
     update(@Body() postagem: Postagem): Promise<Postagem> {
         return this.postagemService.update(postagem);
 
     }
 
-    @Delete('/:id')
+    @Delete('/:id') // deleta 
     @HttpCode(HttpStatus.NO_CONTENT)
     delete(@Param('id', ParseIntPipe) id: number) {
         return this.postagemService.delete(id);
